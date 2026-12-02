@@ -1,16 +1,8 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-01T08:43:25.356469+01:00",
+  "generated_at": "2026-12-02T10:02:01.809741+01:00",
   "timezone": "Europe/Warsaw",
   "days": [
-    {
-      "date": "2026-12-01",
-      "departures": [],
-      "warnings": [
-        "MLD: Wymagana ponowna kontrola rozkładów przez redakcję",
-        "Gminna: Wygasła kontrola rozkładu gminnego; godziny ukryte."
-      ]
-    },
     {
       "date": "2026-12-02",
       "departures": [],
@@ -53,6 +45,14 @@
     },
     {
       "date": "2026-12-07",
+      "departures": [],
+      "warnings": [
+        "MLD: Wymagana ponowna kontrola rozkładów przez redakcję",
+        "Gminna: Wygasła kontrola rozkładu gminnego; godziny ukryte."
+      ]
+    },
+    {
+      "date": "2026-12-08",
       "departures": [],
       "warnings": [
         "MLD: Wymagana ponowna kontrola rozkładów przez redakcję",
