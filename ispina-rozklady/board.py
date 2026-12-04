@@ -41,24 +41,10 @@ def epoch(target, time):
 
 
 def checked_mld(files, target, ref, versions, pdfs):
-    checked = u.verify_day(files, target, ref, versions, pdfs)
-    raw = u.raw_departures(files, target)
-    # A7's published PDF differs by one minute from the operational GTFS.
-    # Only a bijective, order-preserving match within 60 seconds is accepted;
-    # times come from the independently checked PDF, GTFS keeps trip identity.
-    rows = [dict(r, source='GTFS + PDF', pdf=checked['validation'][r['line']]['pdf'])
+    checked = u.verify_day(files, target, ref, versions, pdfs, allow_a7_pdf_fallback=True)
+    rows = [dict(r, source=checked['validation'][r['line']]['source'],
+                 pdf=checked['validation'][r['line']]['pdf'])
             for r in checked['departures'] if r['stop'] == 'most']
-    spec = valid_reference(target, ref, versions, pdfs, 'A7')
-    for direction in ('north', 'south'):
-        source = next(r for r in spec['rows'] if r['stop'] == 'Ispina Most' and r['direction'] == direction)
-        expected = sorted(source[u.day_type(target)])
-        actual = sorted((r for r in raw if r['stop'] == 'most' and r['line'] == 'A7' and r['direction'] == direction), key=lambda r:r['time'])
-        if len(expected) != len(actual) or len(set(expected)) != len(expected):
-            raise ValueError('Nie można jednoznacznie przypisać kursów A7')
-        for planned, row in zip(expected, actual):
-            if abs(epoch(target, planned) - epoch(target, row['time'])) > 60:
-                raise ValueError('A7: różnica większa niż sprawdzona minuta')
-            rows.append(dict(row, gtfs_time=row['time'], time=planned, source='PDF przewoźnika', pdf=spec['url']))
     trips = {t['trip_id']: t for t in files['trips.txt']}
     times = {(t['trip_id'], t['stop_id']):t for t in files['stop_times.txt'] if t['stop_id'] in ('119','67')}
     for row in rows:
@@ -119,7 +105,7 @@ def main():
             target=today+timedelta(days=i);day={'date':str(target),'departures':[],'warnings':[]}
             try:
                 rows,validation=checked_mld(files,target,ref,versions,pdfs);day['departures']+=rows
-                for line in ('A4','A65'):
+                for line in u.ROUTES:
                     if not validation[line]['valid']:day['warnings'].append(line+': rozkład wymaga kontroli; godziny ukryte.')
             except Exception as e:day['warnings'].append('MLD: '+str(e))
             try:

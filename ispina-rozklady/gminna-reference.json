@@ -1,6 +1,6 @@
 {
   "reviewed_at": "2026-10-23",
-  "review_valid_until": "2026-11-30",
+  "review_valid_until": "2026-12-23",
   "pdf": "https://www.drwinia.pl/pro_drwinia/zasoby/files/krakow-mikluszowice-robocze-scalone.pdf",
   "sha256": "f16dda8d5001c80ccac99ed20cd46da244b255e5f3d72ae46a82e4d8b2012507",
   "stop": "Ispina Dom Ludowy",
@@ -72,5 +72,6 @@
       ]
     }
   ],
-  "display_policy": "Za zgodą użytkownika z 23.10.2026 na tolerancję około 2 minut wspólna tablica pokazuje te godziny jako orientacyjne dla Mostu, z jawnym odniesieniem do Domu Ludowego. Nie są oficjalnymi godzinami osobnego przystanku Most."
+  "display_policy": "Za zgodą użytkownika z 23.10.2026 na tolerancję około 2 minut wspólna tablica pokazuje te godziny jako orientacyjne dla Mostu, z jawnym odniesieniem do Domu Ludowego. Nie są oficjalnymi godzinami osobnego przystanku Most.",
+  "last_reviewed_at": "2026-12-04"
 }

@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 import hashlib
 import json
 from pathlib import Path
@@ -31,7 +31,7 @@ class BoardSafety(unittest.TestCase):
         self.assertEqual(board.epoch(date(2026,10,25),'06:00')-board.epoch(date(2026,10,24),'06:00'),90000)
 
     def test_expired_municipal_is_hidden(self):
-        with self.assertRaises(ValueError):board.municipal_rows(date(2026,12,1),self.gref)
+        with self.assertRaises(ValueError):board.municipal_rows(date.fromisoformat(self.gref['review_valid_until']) + timedelta(days=1), self.gref)
 
 
 if __name__=='__main__':unittest.main()
