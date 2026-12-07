@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T00:22:40.533349+01:00",
+  "generated_at": "2026-12-07T09:11:39.218667+01:00",
   "timezone": "Europe/Warsaw",
   "data_type": "scheduled_not_realtime",
   "date": "2026-12-07",
@@ -4570,14 +4570,14 @@
     }
   ],
   "source": "https://gtfs.kolejemalopolskie.com.pl/?download=L2hvbWUvcmdfdXNlci9yZ191c2VyL0dURlMtU1QvR1RGUy56aXA%3D",
-  "feed_sha256": "6be529e75b8f2210fc873f21672aa6a8cbbbae17f723c42d9a87c98041b0a4d8",
+  "feed_sha256": "d35dbc755b3ad2dc37185da59433639072b0431abe18d7436fd9a9199dbeb576",
   "feed_info": {
     "feed_publisher_name": "R&G PLUS Sp. z o.o.",
     "feed_publisher_url": "http://www.rg.com.pl",
     "feed_lang": "pl",
-    "feed_start_date": "20261130",
-    "feed_end_date": "20261213",
-    "feed_version": "1392_1393",
+    "feed_start_date": "20261204",
+    "feed_end_date": "20270110",
+    "feed_version": "1393_1394",
     "feed_contact_email": "municom@rg.com.pl",
     "feed_contact_url": ""
   }
