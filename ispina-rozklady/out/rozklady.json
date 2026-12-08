@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08T01:31:42.016648+01:00",
+  "generated_at": "2026-12-08T17:43:39.965598+01:00",
   "timezone": "Europe/Warsaw",
   "data_type": "scheduled_not_realtime",
   "date": "2026-12-08",
@@ -4570,7 +4570,7 @@
     }
   ],
   "source": "https://gtfs.kolejemalopolskie.com.pl/?download=L2hvbWUvcmdfdXNlci9yZ191c2VyL0dURlMtU1QvR1RGUy56aXA%3D",
-  "feed_sha256": "d35dbc755b3ad2dc37185da59433639072b0431abe18d7436fd9a9199dbeb576",
+  "feed_sha256": "a30c8ca2b62e7a94ae2977119ce16798ead396fbd6240dc6c9bae0050e6cf36d",
   "feed_info": {
     "feed_publisher_name": "R&G PLUS Sp. z o.o.",
     "feed_publisher_url": "http://www.rg.com.pl",
