@@ -31,6 +31,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Fingerprint current official timetable PDFs
+        run: |
+          set -euo pipefail
+          for url in \
+            'https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/12/07/kpxyqv/a4-od-13-xii-2026.pdf' \
+            'https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/12/07/6eojdw/a7-13-xii-2026.pdf' \
+            'https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/12/07/duetrt/a65-od-13-xii-2026.pdf'; do
+            file="$(basename "$url")"
+            curl --fail --location --silent --show-error "$url" -o "/tmp/$file"
+            sha256sum "/tmp/$file"
+          done
       - name: Install renderer
         run: python -m pip install -r ispina-rozklady/requirements.txt
       - name: Safety tests
