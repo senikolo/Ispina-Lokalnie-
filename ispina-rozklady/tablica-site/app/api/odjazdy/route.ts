@@ -4,7 +4,8 @@ export const dynamic='force-dynamic';
 const DATA='https://raw.githubusercontent.com/senikolo/Ispina-Lokalnie-/main/ispina-rozklady/out/tablica.json';
 const INDEX='https://gtfs.kolejemalopolskie.com.pl/';
 const schedule=cachedLoader(async()=>{
- const value=JSON.parse(await bounded(DATA,1500000));
+ const source=new URL(DATA);source.searchParams.set('v',String(Math.floor(Date.now()/60000)));
+ const value=JSON.parse(await bounded(source.href,1500000));
  if(value.schema!==1||!Array.isArray(value.days))throw new Error('Invalid schedule');
  return value;
 },60000);
