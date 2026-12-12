@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-12T11:34:32.914963+01:00",
+  "generated_at": "2026-12-12T11:35:36.843191+01:00",
   "timezone": "Europe/Warsaw",
   "data_type": "scheduled_not_realtime",
   "date": "2026-12-12",
-  "valid": false,
-  "status": "partial",
+  "valid": true,
+  "status": "verified",
   "days": [
     {
       "date": "2026-12-12",
@@ -1133,22 +1133,759 @@
     },
     {
       "date": "2026-12-13",
-      "departures": [],
+      "departures": [
+        {
+          "stop": "wislisko",
+          "stop_id": "4222",
+          "line": "A4",
+          "direction": "north",
+          "time": "06:03",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3274"
+        },
+        {
+          "stop": "dom-ludowy",
+          "stop_id": "4533",
+          "line": "A4",
+          "direction": "north",
+          "time": "06:04",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3274"
+        },
+        {
+          "stop": "most",
+          "stop_id": "119",
+          "line": "A4",
+          "direction": "north",
+          "time": "06:05",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3274"
+        },
+        {
+          "stop": "most",
+          "stop_id": "67",
+          "line": "A4",
+          "direction": "south",
+          "time": "06:19",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3275"
+        },
+        {
+          "stop": "dom-ludowy",
+          "stop_id": "4352",
+          "line": "A4",
+          "direction": "south",
+          "time": "06:20",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3275"
+        },
+        {
+          "stop": "wislisko",
+          "stop_id": "4076",
+          "line": "A4",
+          "direction": "south",
+          "time": "06:21",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3275"
+        },
+        {
+          "stop": "most",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "07:54",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1758"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "07:55",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1758",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "07:56",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1758",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "most",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "09:03",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1766"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "09:04",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1766",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "09:05",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1766",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "wislisko",
+          "stop_id": "4222",
+          "line": "A65",
+          "direction": "north",
+          "time": "09:21",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3276"
+        },
+        {
+          "stop": "dom-ludowy",
+          "stop_id": "4533",
+          "line": "A65",
+          "direction": "north",
+          "time": "09:22",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3276"
+        },
+        {
+          "stop": "most",
+          "stop_id": "119",
+          "line": "A65",
+          "direction": "north",
+          "time": "09:23",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3276"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "09:31",
+          "destination": "Proszowice P+R Kościuszki",
+          "trip_id": "1394_1759",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "09:32",
+          "destination": "Proszowice P+R Kościuszki",
+          "trip_id": "1394_1759",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "most",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "09:33",
+          "destination": "Proszowice P+R Kościuszki",
+          "trip_id": "1394_1759"
+        },
+        {
+          "stop": "most",
+          "stop_id": "67",
+          "line": "A4",
+          "direction": "south",
+          "time": "10:29",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3280"
+        },
+        {
+          "stop": "dom-ludowy",
+          "stop_id": "4352",
+          "line": "A4",
+          "direction": "south",
+          "time": "10:30",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3280"
+        },
+        {
+          "stop": "wislisko",
+          "stop_id": "4076",
+          "line": "A4",
+          "direction": "south",
+          "time": "10:31",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3280"
+        },
+        {
+          "stop": "most",
+          "stop_id": "67",
+          "line": "A65",
+          "direction": "south",
+          "time": "10:34",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3277"
+        },
+        {
+          "stop": "dom-ludowy",
+          "stop_id": "4352",
+          "line": "A65",
+          "direction": "south",
+          "time": "10:35",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3277"
+        },
+        {
+          "stop": "wislisko",
+          "stop_id": "4076",
+          "line": "A65",
+          "direction": "south",
+          "time": "10:36",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3277"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "10:56",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_1815",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "10:57",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_1815",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "most",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "10:58",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_1815"
+        },
+        {
+          "stop": "most",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "10:59",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1760"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "11:00",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1760",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "11:01",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1760",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "most",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "12:03",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1816"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "12:04",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1816",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "12:05",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1816",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "wislisko",
+          "stop_id": "4222",
+          "line": "A65",
+          "direction": "north",
+          "time": "12:26",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3281"
+        },
+        {
+          "stop": "dom-ludowy",
+          "stop_id": "4533",
+          "line": "A65",
+          "direction": "north",
+          "time": "12:27",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3281"
+        },
+        {
+          "stop": "most",
+          "stop_id": "119",
+          "line": "A65",
+          "direction": "north",
+          "time": "12:28",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3281"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "12:36",
+          "destination": "Proszowice P+R Kościuszki",
+          "trip_id": "1394_1761",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "12:37",
+          "destination": "Proszowice P+R Kościuszki",
+          "trip_id": "1394_1761",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "most",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "12:38",
+          "destination": "Proszowice P+R Kościuszki",
+          "trip_id": "1394_1761"
+        },
+        {
+          "stop": "wislisko",
+          "stop_id": "4222",
+          "line": "A4",
+          "direction": "north",
+          "time": "13:28",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3278"
+        },
+        {
+          "stop": "dom-ludowy",
+          "stop_id": "4533",
+          "line": "A4",
+          "direction": "north",
+          "time": "13:29",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3278"
+        },
+        {
+          "stop": "most",
+          "stop_id": "119",
+          "line": "A4",
+          "direction": "north",
+          "time": "13:30",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3278"
+        },
+        {
+          "stop": "most",
+          "stop_id": "67",
+          "line": "A65",
+          "direction": "south",
+          "time": "14:29",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3282"
+        },
+        {
+          "stop": "dom-ludowy",
+          "stop_id": "4352",
+          "line": "A65",
+          "direction": "south",
+          "time": "14:30",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3282"
+        },
+        {
+          "stop": "wislisko",
+          "stop_id": "4076",
+          "line": "A65",
+          "direction": "south",
+          "time": "14:31",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3282"
+        },
+        {
+          "stop": "most",
+          "stop_id": "67",
+          "line": "A4",
+          "direction": "south",
+          "time": "15:29",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3279"
+        },
+        {
+          "stop": "dom-ludowy",
+          "stop_id": "4352",
+          "line": "A4",
+          "direction": "south",
+          "time": "15:30",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3279"
+        },
+        {
+          "stop": "wislisko",
+          "stop_id": "4076",
+          "line": "A4",
+          "direction": "south",
+          "time": "15:31",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3279"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "15:31",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_1769",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "15:32",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_1769",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "most",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "15:33",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_1769"
+        },
+        {
+          "stop": "most",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "15:59",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1762"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "16:00",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1762",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "16:01",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1762",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "wislisko",
+          "stop_id": "4222",
+          "line": "A4",
+          "direction": "north",
+          "time": "16:23",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3283"
+        },
+        {
+          "stop": "dom-ludowy",
+          "stop_id": "4533",
+          "line": "A4",
+          "direction": "north",
+          "time": "16:24",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3283"
+        },
+        {
+          "stop": "most",
+          "stop_id": "119",
+          "line": "A4",
+          "direction": "north",
+          "time": "16:25",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3283"
+        },
+        {
+          "stop": "most",
+          "stop_id": "67",
+          "line": "A65",
+          "direction": "south",
+          "time": "17:29",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3284"
+        },
+        {
+          "stop": "dom-ludowy",
+          "stop_id": "4352",
+          "line": "A65",
+          "direction": "south",
+          "time": "17:30",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3284"
+        },
+        {
+          "stop": "wislisko",
+          "stop_id": "4076",
+          "line": "A65",
+          "direction": "south",
+          "time": "17:31",
+          "destination": "Bochnia Dworzec PKP",
+          "trip_id": "1394_3284"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "17:36",
+          "destination": "Proszowice P+R Kościuszki",
+          "trip_id": "1394_1763",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "17:37",
+          "destination": "Proszowice P+R Kościuszki",
+          "trip_id": "1394_1763",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "most",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "17:38",
+          "destination": "Proszowice P+R Kościuszki",
+          "trip_id": "1394_1763"
+        },
+        {
+          "stop": "most",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "17:58",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1770"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "17:59",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1770",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "18:00",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1770",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "19:36",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_1771",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "19:37",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_1771",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "most",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "19:38",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_1771"
+        },
+        {
+          "stop": "most",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "19:59",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1822"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "20:00",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1822",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "67",
+          "line": "A7",
+          "direction": "south",
+          "time": "20:01",
+          "destination": "Podłęże P+R Północ",
+          "trip_id": "1394_1822",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "wislisko",
+          "stop_id": "4222",
+          "line": "A65",
+          "direction": "north",
+          "time": "21:36",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3285"
+        },
+        {
+          "stop": "dom-ludowy",
+          "stop_id": "4533",
+          "line": "A65",
+          "direction": "north",
+          "time": "21:37",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3285"
+        },
+        {
+          "stop": "most",
+          "stop_id": "119",
+          "line": "A65",
+          "direction": "north",
+          "time": "21:38",
+          "destination": "Nowe Brzesko Rynek",
+          "trip_id": "1394_3285"
+        },
+        {
+          "stop": "lesniczowka",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "21:41",
+          "destination": "Proszowice P+R Kościuszki",
+          "trip_id": "1394_1823",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "przedszkole",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "21:42",
+          "destination": "Proszowice P+R Kościuszki",
+          "trip_id": "1394_1823",
+          "source": "PDF przewoźnika"
+        },
+        {
+          "stop": "most",
+          "stop_id": "119",
+          "line": "A7",
+          "direction": "north",
+          "time": "21:43",
+          "destination": "Proszowice P+R Kościuszki",
+          "trip_id": "1394_1823"
+        }
+      ],
       "validation": {
         "A4": {
-          "valid": false,
-          "reason": "Nowy lub zmieniony PDF wymaga kontroli",
-          "pdf": "https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/12/07/kpxyqv/a4-od-13-xii-2026.pdf"
+          "valid": true,
+          "pdf": "https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/12/07/kpxyqv/a4-od-13-xii-2026.pdf",
+          "pdf_sha256": "0673e887e26bab706ac13a08aadd6964d9dd47b3fa954b4ba0c5836d672b16e3",
+          "differences": [],
+          "source": "GTFS + PDF"
         },
         "A7": {
-          "valid": false,
-          "reason": "Nowy lub zmieniony PDF wymaga kontroli",
-          "pdf": "https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/12/07/6eojdw/a7-13-xii-2026.pdf"
+          "valid": true,
+          "pdf": "https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/12/07/6eojdw/a7-13-xii-2026.pdf",
+          "pdf_sha256": "98efede7cfff983b9346d4b51b4783f717aade4a3ba5577399ee2e11667e14f1",
+          "differences": [],
+          "source": "GTFS + PDF"
         },
         "A65": {
-          "valid": false,
-          "reason": "Nowy lub zmieniony PDF wymaga kontroli",
-          "pdf": "https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/12/07/duetrt/a65-od-13-xii-2026.pdf"
+          "valid": true,
+          "pdf": "https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/12/07/duetrt/a65-od-13-xii-2026.pdf",
+          "pdf_sha256": "6a4145dbc9fb2f56d362151c9c6c5aa16e01d3de6e0aebb855ca1d614822597a",
+          "differences": [],
+          "source": "GTFS + PDF"
         }
       }
     }
