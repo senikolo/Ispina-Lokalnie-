@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-15T17:49:07.322327+01:00",
+  "generated_at": "2026-12-16T09:04:18.598067+01:00",
   "timezone": "Europe/Warsaw",
   "data_type": "scheduled_not_realtime",
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "valid": true,
   "status": "verified",
   "days": [
     {
-      "date": "2026-12-15",
+      "date": "2026-12-16",
       "departures": [
         {
           "stop": "most",
@@ -2147,7 +2147,7 @@
       }
     },
     {
-      "date": "2026-12-16",
+      "date": "2026-12-17",
       "departures": [
         {
           "stop": "most",
