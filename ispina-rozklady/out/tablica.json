@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-21T02:16:45.544416+01:00",
+  "generated_at": "2026-12-21T13:59:06.440447+01:00",
   "timezone": "Europe/Warsaw",
   "days": [
     {
@@ -4855,6 +4855,6 @@
     }
   ],
   "gminna_notice": "Linia gminna: odjazdy z Domu Ludowego (Ispina III). Osobny odjazd z Mostu nie jest potwierdzony w oficjalnym PDF.",
-  "feed_version": "1394",
+  "feed_version": "1394_1395",
   "review_valid_until": "2026-12-23"
 }
