@@ -2,7 +2,7 @@
 
 **Sprawdź datę podróży. Starszy dokument nie potwierdza dzisiejszych odjazdów.**
 
-Kontrola danych: 2026-12-21T13:58:57.265180+01:00
+Kontrola danych: 2026-12-22T00:34:57.308467+01:00
 
 [Oficjalne rozkłady i komunikaty KMŁ](https://kolejemalopolskie.com.pl/pl/rozklad-jazdy/rozklady-autobusowe)
 
@@ -10,7 +10,7 @@ Kontrola danych: 2026-12-21T13:58:57.265180+01:00
 
 Czasy są planowe, bez opóźnień na żywo. Linia gminna pozostaje na stronie Ispina Lokalnie.
 
-## 2026-12-21
+## 2026-12-22
 
 **A4: potwierdzona zgodność GTFS z PDF.** [PDF przewoźnika](https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/12/07/kpxyqv/a4-od-13-xii-2026.pdf)
 
@@ -271,7 +271,7 @@ Czasy są planowe, bez opóźnień na żywo. Linia gminna pozostaje na stronie I
 | 21:41 | A7 | Nowe Brzesko Rynek |
 | 22:51 | A7 | Proszowice P+R Kościuszki |
 
-## 2026-12-22
+## 2026-12-23
 
 **A4: potwierdzona zgodność GTFS z PDF.** [PDF przewoźnika](https://kolejemalopolskie.com.pl/brepo/panel_repo/2026/12/07/kpxyqv/a4-od-13-xii-2026.pdf)
 
