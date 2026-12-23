@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T03:20:36.268484+01:00",
+  "generated_at": "2026-12-23T13:19:08.640302+01:00",
   "timezone": "Europe/Warsaw",
   "data_type": "scheduled_not_realtime",
   "date": "2026-12-23",
@@ -7,5 +7,16 @@
   "status": "unavailable",
   "days": [],
   "source": "https://gtfs.kolejemalopolskie.com.pl/?download=L2hvbWUvcmdfdXNlci9yZ191c2VyL0dURlMtU1QvR1RGUy56aXA%3D",
-  "error": "HTTP Error 500: Internal Server Error"
+  "feed_sha256": "f75275fbd42f87ccfc29cdb4a9c5f0ec6e23f349b27447f8b55c3ee85d312724",
+  "feed_info": {
+    "feed_publisher_name": "R&G PLUS Sp. z o.o.",
+    "feed_publisher_url": "http://www.rg.com.pl",
+    "feed_lang": "pl",
+    "feed_start_date": "20261213",
+    "feed_end_date": "20270831",
+    "feed_version": "1394_1395_1396",
+    "feed_contact_email": "municom@rg.com.pl",
+    "feed_contact_url": ""
+  },
+  "error": "Wymagana ponowna kontrola rozkładów przez redakcję"
 }
