@@ -60,6 +60,24 @@ class SafetyTests(unittest.TestCase):
             self.assertEqual(datetime.fromisoformat(utc).astimezone(u.TZ).date().isoformat(), expected)
         self.assertEqual(u.day_type(date(2026,11,11)), 'sunday')
 
+
+    def test_polish_public_holidays_use_sunday_schedule(self):
+        for day in (date(2026,12,24), date(2026,12,25), date(2026,12,26),
+                    date(2027,1,1), date(2027,1,6)):
+            with self.subTest(day=day):
+                self.assertEqual(u.day_type(day), 'sunday')
+        self.assertEqual(u.day_type(date(2026,12,31)), 'weekday')
+
+    def test_official_exception_dates_allow_only_gtfs_subset_of_pdf(self):
+        ref = {'rows': [{'stop':'Ispina Most','direction':'north',
+                         'weekday':['06:00'],'saturday':['06:00'],'sunday':['06:00']}]}
+        raw = [{'line':'A4','stop':'most','direction':'north','time':'06:00','trip_id':'t'}]
+        self.assertEqual(len(u.gtfs_subset_pdf_departures(raw, ref, date(2026,12,31), 'A4')), 1)
+        extra = [dict(raw[0], time='06:02')]
+        self.assertIsNone(u.gtfs_subset_pdf_departures(extra, ref, date(2026,12,31), 'A4'))
+        self.assertEqual(u.gtfs_subset_pdf_departures([], ref, date(2026,12,25), 'A4'), [])
+        self.assertIsNone(u.gtfs_subset_pdf_departures(raw, ref, date(2026,12,25), 'A4'))
+
     def test_missing_or_ambiguous_feed_link_fails(self):
         for html in ('<a href="x">mld-gtfs.zip</a>', '<a href="a">GTFS.zip</a><a href="b">GTFS.zip</a>'):
             with self.assertRaises(ValueError): u.discover_feed(html)

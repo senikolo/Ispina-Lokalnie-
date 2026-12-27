@@ -69,7 +69,7 @@ class Links(HTMLParser):
 
 def download(url, limit=MAX_ZIP):
     parsed = urllib.parse.urlparse(url)
-    if parsed.scheme != 'https' or parsed.hostname not in {'gtfs.kolejemalopolskie.com.pl', 'kolejemalopolskie.com.pl', 'www.kolejemalopolskie.com.pl'}:
+    if parsed.scheme != 'https' or parsed.hostname not in {'gtfs.kolejemalopolskie.com.pl', 'kolejemalopolskie.com.pl', 'www.kolejemalopolskie.com.pl', 'helpdesk.kolejemalopolskie.com.pl'}:
         raise ValueError('Niedozwolony adres źródła')
     req = urllib.request.Request(url, headers={'User-Agent': 'IspinaLokalnieTimetable/2.0 (+https://ispinalokalnie.com)'})
     with urllib.request.urlopen(req, timeout=40) as resp:
@@ -193,10 +193,76 @@ def official_versions(html):
     return versions
 
 
+def easter_sunday(year):
+    a = year % 19; b = year // 100; c = year % 100
+    d = b // 4; e = b % 4; f = (b + 8) // 25; g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i = c // 4; k = c % 4; l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month = (h + l - 7 * m + 114) // 31
+    day = ((h + l - 7 * m + 114) % 31) + 1
+    return date(year, month, day)
+
+
+def polish_holidays(year):
+    easter = easter_sunday(year)
+    return {
+        date(year, 1, 1), date(year, 1, 6), date(year, 5, 1),
+        date(year, 5, 3), date(year, 8, 15), date(year, 11, 1),
+        date(year, 11, 11), date(year, 12, 24), date(year, 12, 25),
+        date(year, 12, 26), easter, easter + timedelta(days=1),
+        easter + timedelta(days=60)
+    }
+
+
 def day_type(target):
-    # The audited review expires in November 2026. Includes Polish public holidays.
-    if target.isoformat() in {'2026-11-01', '2026-11-11'} or target.weekday() == 6: return 'sunday'
+    if target in polish_holidays(target.year) or target.weekday() == 6:
+        return 'sunday'
     return 'saturday' if target.weekday() == 5 else 'weekday'
+
+
+SPECIAL_MLD_DATES = {
+    date(2026, 12, 24), date(2026, 12, 25),
+    date(2026, 12, 31), date(2027, 1, 1)
+}
+
+
+def gtfs_subset_pdf_departures(raw, ref, target, line):
+    """Use GTFS calendar exceptions only on dates with an official KMŁ notice.
+
+    Every active GTFS departure must match a reviewed PDF minute (±1 min);
+    no additional trip is allowed. On 25 XII the official notice confirms
+    that A4/A7/A65 do not operate, so an empty result is valid only then.
+    """
+    if target not in SPECIAL_MLD_DATES:
+        return None
+    result = []
+    actual_total = 0
+    for slug, stop in STOPS.items():
+        for direction in ('north', 'south'):
+            row = next((r for r in ref.get('rows', [])
+                        if r['stop'] == stop['name'] and r['direction'] == direction), None)
+            expected = sorted(row[day_type(target)] if row else [])
+            actual = sorted((r for r in raw
+                             if r['line'] == line and r['stop'] == slug and r['direction'] == direction),
+                            key=lambda r: r['time'])
+            if len(set(expected)) != len(expected) or len({r['time'] for r in actual}) != len(actual):
+                return None
+            unused = list(expected)
+            for trip in actual:
+                ah, am = (int(v) for v in trip['time'].split(':'))
+                match = next((i for i, planned in enumerate(unused)
+                              if abs((int(planned[:2]) * 60 + int(planned[3:])) - (ah * 60 + am)) <= 1), None)
+                if match is None:
+                    return None
+                unused.pop(match)
+                result.append(dict(trip, source='GTFS + PDF (wyjątek datowy)'))
+                actual_total += 1
+    if target == date(2026, 12, 25):
+        return [] if actual_total == 0 else None
+    return result if actual_total > 0 else None
+
+
 
 
 def a7_checked_pdf_departures(raw, ref, target):
@@ -249,12 +315,16 @@ def verify_day(files, target, references, versions, pdf_bytes, allow_a7_pdf_fall
                 if actual != expected:
                     differences.append({'stop': slug, 'direction': direction, 'only_gtfs': list((actual - expected).elements()), 'only_pdf': list((expected - actual).elements())})
         verified_pdf_rows = None
-        if differences and line == 'A7' and allow_a7_pdf_fallback:
+        if differences and target in SPECIAL_MLD_DATES:
+            verified_pdf_rows = gtfs_subset_pdf_departures(raw, ref, target, line)
+        elif differences and line == 'A7' and allow_a7_pdf_fallback:
             verified_pdf_rows = a7_checked_pdf_departures(raw, ref, target)
         valid = not differences or verified_pdf_rows is not None
+        source = (verified_pdf_rows[0].get('source') if verified_pdf_rows else
+                  'GTFS + PDF (wyjątek datowy)' if verified_pdf_rows == [] and target in SPECIAL_MLD_DATES else
+                  'PDF przewoźnika' if verified_pdf_rows is not None else 'GTFS + PDF')
         validation[line] = {'valid': valid, 'pdf': url, 'pdf_sha256': ref['sha256'],
-                            'differences': differences,
-                            'source': 'PDF przewoźnika' if verified_pdf_rows is not None else 'GTFS + PDF'}
+                            'differences': differences, 'source': source}
         if valid:
             published.extend(verified_pdf_rows if verified_pdf_rows is not None
                              else (r for r in raw if r['line'] == line))
@@ -402,7 +472,7 @@ def main():
         files = load_gtfs(raw); metadata['feed_sha256'] = hashlib.sha256(raw).hexdigest()
         metadata['feed_info'] = files['feed_info.txt'][0]
         versions = official_versions(html)
-        needed = {u for line in ROUTES for d, u in versions[line] if d <= today + timedelta(days=1)}
+        needed = {u for line in ROUTES for d, u in versions[line] if d <= today + timedelta(days=20)}
         def get_pdf(url):
             if args.offline_directory:
                 s = next(s for s in ref['specs'] if s['url'] == url)
@@ -411,7 +481,7 @@ def main():
             return url, download(url, 5_000_000)
         with ThreadPoolExecutor(max_workers=4) as pool: pdfs = dict(pool.map(get_pdf, sorted(needed)))
         days = [verify_day(files, today + timedelta(days=i), ref, versions, pdfs,
-                           allow_a7_pdf_fallback=True) for i in range(2)]
+                           allow_a7_pdf_fallback=True) for i in range(21)]
         for day in days:
             day['departures'].extend(a7_extra_departures(day))
             day['departures'].sort(key=lambda r: (r['time'], r['line'], r['destination']))
