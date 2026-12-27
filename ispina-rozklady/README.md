@@ -1,6 +1,6 @@
 # Automatyczne rozkłady Ispina Lokalnie
 
-Niezależny od Androida generator planowych odjazdów A4, A7 i A65. Nie wymaga haseł do WordPressa ani płatnych wtyczek. Wyniki: `out/README.md` (dostępne tekstowe tabele), `out/rozklady.json` i dziesięć obrazów dla pięciu przystanków, na dwa dni.
+Niezależny od Androida generator planowych odjazdów A4, A7 i A65. Nie wymaga haseł do WordPressa ani płatnych wtyczek. Wyniki: `out/README.md` (dostępne tekstowe tabele), `out/rozklady.json` i dziesięć obrazów dla pięciu przystanków, na dwa dni. Generator waliduje horyzont 21 dni; publiczna tablica prezentuje 7 dni.
 
 ## Zasada publikacji
 
@@ -8,7 +8,7 @@ Pobierany jest **operacyjny MLD GTFS.zip** z oficjalnego indeksu <https://gtfs.k
 
 Dla każdego dnia i każdej linii osobno generator porównuje wszystkie odjazdy na sześciu stanowiskach z ręcznie sprawdzonymi tabelami PDF. A4 i A65 wymagają pełnej zgodności godzin oraz liczby kursów w obu kierunkach. Dla A7 dopuszczone jest wyłącznie wcześniej zweryfikowane przesunięcie GTFS do jednej minuty względem PDF: wszystkie kursy w obu kierunkach muszą dać się jednoznacznie dopasować w tej samej kolejności, a publikowane godziny pochodzą z PDF. Błąd którejkolwiek kontroli ukrywa wszystkie godziny danej linii. Pozostałe zgodne linie mogą być opublikowane. `status=partial` oznacza częściową tablicę, a nie pełny wynik pozytywny. `valid=true` wymaga zgodności wszystkich trzech linii na oba dni.
 
-Przed kontrolą godzin sprawdzany jest aktualny katalog PDF przewoźnika oraz suma SHA-256 odpowiedniego dokumentu. Nowy PDF, zmienione bajty, nieznane identyfikatory, nieważny kalendarz, błąd pobierania lub koniec okresu kontroli blokują dane. Referencje w `reference.json` są sprawdzone do 30 listopada 2026 r.; potem wymagają ponownego audytu. Nie należy przedłużać tego terminu bez sprawdzenia nowych PDF i kalendarzy świątecznych.
+Przed kontrolą godzin sprawdzany jest aktualny katalog PDF przewoźnika oraz suma SHA-256 odpowiedniego dokumentu. Nowy PDF, zmienione bajty, nieznane identyfikatory, nieważny kalendarz, błąd pobierania lub koniec okresu kontroli blokują dane. Referencje w `reference.json` zostały ponownie sprawdzone 27 grudnia 2026 r. do 16 stycznia 2027 r.; uwzględniają nowy PDF A7 obowiązujący od 1 stycznia 2027 r. Nie należy przedłużać tego terminu bez sprawdzenia nowych PDF i kalendarzy świątecznych.
 
 ## Przystanki w operacyjnym GTFS
 
@@ -24,7 +24,7 @@ Mapowanie Most ↔ Ispina sprawdzono na podstawie współrzędnych, kodów 4372/
 
 Sprawdzono 23, 24, 25, 26 i 31 października oraz 1, 11 i 30 listopada. A4 i A65 są w pełni zgodne na wszystkich stanowiskach. A7 ma rozbieżności do jednej minuty w kierunku Nowego Brzeska/Proszowic. Zatwierdzone godziny PDF są odtąd publikowane na grafikach dla Mostu, Przedszkola i Leśniczówki, po sprawdzeniu jednoznacznego dopasowania wszystkich kursów na Moście. A7 nie obsługuje Domu Ludowego i Wiśliska. Sam pomyślny odczyt GTFS nie potwierdza poprawności rozkładu.
 
-Dodatkowe testy zgodności A7 oraz testy zabezpieczeń obejmują kalendarze, usunięcia/dodania kursów, zmianę czasu, święto 11 listopada, przejazd po północy, brak możliwości wsiadania, zmianę identyfikatora, błędne czasy, zmianę PDF i wygaśnięcie kontroli.
+Dodatkowe testy zgodności A7 oraz testy zabezpieczeń obejmują kalendarze, usunięcia/dodania kursów, zmianę czasu, święta 24, 25 i 26 grudnia oraz 1 i 6 stycznia, wyjątki datowe, przejazd po północy, brak możliwości wsiadania, zmianę identyfikatora, błędne czasy, zmianę PDF i wygaśnięcie kontroli.
 
 ## Uruchomienie
 
@@ -48,9 +48,9 @@ Po zmianie PDF należy odczytać i wizualnie sprawdzić wszystkie wiersze, oba k
 
 A4 i A65 wymagają zgodności GTFS z oficjalnym PDF. A7 ma sprawdzoną rozbieżność jednej minuty: jej rozkładowe godziny pochodzą z zatwierdzonego PDF, a tożsamość kursu z GTFS jest przypisywana tylko bijekcją w porządku godzin i przy różnicy nie większej niż 60 sekund. Zmieniony PDF blokuje ten mechanizm.
 
-**Linia gminna:** plik użytkownika `linia-gminna.json` (`2026-09-22-r2`) kopiował godziny Domu Ludowego na Most. Oficjalny PDF z bieżącego katalogu Gminy Drwinia nie potwierdza odrębnego odjazdu z Mostu. Dlatego gminne odjazdy są publikowane wyłącznie jako **Ispina Dom Ludowy / Ispina III**. Sprawdzono wszystkie 4 grupy: oba kierunki w dni robocze i soboty, po 14 i 5 kursów; brak kursów w niedziele i święta. Źródło i skrót kontrolny: `gminna-reference.json`.
+**Linia gminna:** plik użytkownika `linia-gminna.json` (`2026-09-22-r2`) kopiował godziny Domu Ludowego na Most. Oficjalny PDF z bieżącego katalogu Gminy Drwinia nie potwierdza odrębnego odjazdu z Mostu. Dlatego gminne odjazdy są publikowane wyłącznie jako **Ispina Dom Ludowy / Ispina III**. Sprawdzono wszystkie 4 grupy: oba kierunki w dni robocze i soboty, po 14 i 5 kursów; brak kursów w niedziele i święta. Ponowny odczyt PDF 27.12.2026 skorygował godziny w kierunku Krakowa o 5 minut w większości kursów (sobota: pierwszy i ostatni kurs); skrót SHA-256 pozostał zgodny. Źródło i skrót kontrolny: `gminna-reference.json`.
 
-Audyt jest ważny do 30 listopada 2026. Nowe lub zmienione źródło wymaga ponownego porównania; do tego czasu godziny objętej nim linii są ukrywane. Nie dotyczy to Androida ani istniejącego planera.
+Audyt MLD i gminnej jest ważny do 16 stycznia 2027. Generator sprawdza 21 dni, a tablica publikuje 7 dni. Nowe lub zmienione źródło wymaga ponownego porównania; do tego czasu godziny objętej nim linii są ukrywane. Nie dotyczy to Androida ani istniejącego planera.
 
 Tablica publiczna: https://ispina-most-odjazdy.senikolo.chatgpt.site
 
