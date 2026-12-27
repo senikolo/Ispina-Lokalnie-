@@ -9,7 +9,7 @@ on:
       - '!ispina-rozklady/out/**'
       - '.github/workflows/ispina-rozklady-gtfs.yml'
   schedule:
-    # UTC, both before and after local midnight across DST; cron may be delayed.
+    # UTC, six runs daily; updater verifies 21 days and the board publishes 7 days.
     - cron: '17 0,5,11,17,22,23 * * *'
 
 permissions:
