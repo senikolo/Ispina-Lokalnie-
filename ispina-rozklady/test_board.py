@@ -11,7 +11,7 @@ class BoardSafety(unittest.TestCase):
         self.gref=json.loads((Path(__file__).parent/'gminna-reference.json').read_text())
 
     def test_municipal_is_never_claimed_to_depart_from_most(self):
-        for day,count in [(date(2026,12,28),28),(date(2026,12,26),10),(date(2026,12,27),0),(date(2027,1,1),0)]:
+        for day,count in [(date(2026,12,28),28),(date(2027,1,2),10),(date(2026,12,27),0),(date(2027,1,1),0)]:
             rows=board.municipal_rows(day,self.gref)
             self.assertEqual(len(rows),count)
             self.assertTrue(all(r['stop']=='dom-ludowy' and r['stop_name']=='Ispina Dom Ludowy' for r in rows))
